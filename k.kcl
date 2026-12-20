@@ -1,6 +1,6 @@
 package {
     name = "error_backtrace"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K0073 K 栈回溯 (基础库 / 错误与诊断)"

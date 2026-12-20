@@ -1,6 +1,6 @@
 namespace error_backtrace;
 import std;
-import .internal.core;
+import .internal.error_backtrace_core;
 
 struct StackTrace {
     depth:     i64     = 0,
@@ -32,7 +32,7 @@ fn capture_stack(src: StackTrace&, max_depth: i64, out: StackTrace&) -> i64 {
     if max_depth < 1 || max_depth > 32 {
         return 1;
     }
-    let take = core::min_i64(src.depth, max_depth);
+    let take = error_backtrace_core::min_i64(src.depth, max_depth);
     for i in take {
         out.pcs[i] = src.pcs[i];
         out.func_ids[i] = src.func_ids[i];
