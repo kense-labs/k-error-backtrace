@@ -17,5 +17,15 @@ fn main() {
 
     // 03: full capture without truncation
     assert(error_backtrace::capture_stack(st, 8, cap) == 0 && cap.depth == 3 && !cap.truncated);
+
+    // 04: fill stack capacity & truncation diagnostic
+    var full = error_backtrace::StackTrace { .. };
+    for i in 32 {
+        assert(error_backtrace::push_frame(full, (0x1000 + i) as u64, i) == 0);
+    }
+    let rc_full = error_backtrace::push_frame(full, 0x9999, 32);
+    assert(rc_full == 2 && full.truncated);
+    assert(error_backtrace::backtrace_diagnostic(rc_full) == "stack frame capacity full");
+    assert(error_backtrace::backtrace_diagnostic(0) == "ok");
     print("E2E OK");
 }
