@@ -1,6 +1,6 @@
 # k-error-backtrace
 
-K0073 · 栈回溯 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0073 · 栈回溯 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 有界栈回溯捕获器，保存调用帧程序计数器与函数编号，按最大深度截断并标记截断状态，保持由内向外帧序。
 
@@ -11,7 +11,7 @@ K0073 · 栈回溯 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import error_backtrace;`：
 
 ```sh
-k add kense-labs/k-error-backtrace --version "^0.1.0"
+k add kense-labs/k-error-backtrace --version "^0.1.1"
 k lock
 k audit
 ```
