@@ -2,6 +2,11 @@
 
 All notable changes to `k-error-backtrace` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- `clear_stack`, `pop_frame`, `capture_skip`, `contains_func`, and `stack_hash` for stack backtrace manipulation and fingerprinting.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

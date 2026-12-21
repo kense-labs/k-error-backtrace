@@ -27,5 +27,14 @@ fn main() {
     assert(rc_full == 2 && full.truncated);
     assert(error_backtrace::backtrace_diagnostic(rc_full) == "stack frame capacity full");
     assert(error_backtrace::backtrace_diagnostic(0) == "ok");
+    // 05: capture_skip, contains_func, stack_hash, pop_frame, clear_stack
+    var skipped = error_backtrace::StackTrace { .. };
+    assert(error_backtrace::capture_skip(st, 1, 8, skipped) == 0 && skipped.depth == 2 && skipped.func_ids[0] == 20 && skipped.func_ids[1] == 30);
+    assert(error_backtrace::contains_func(skipped, 20) && !error_backtrace::contains_func(skipped, 10));
+    assert(error_backtrace::stack_hash(st) != error_backtrace::stack_hash(skipped));
+    assert(error_backtrace::pop_frame(skipped) && skipped.depth == 1);
+    error_backtrace::clear_stack(skipped);
+    assert(skipped.depth == 0 && !error_backtrace::pop_frame(skipped));
+    assert(error_backtrace::capture_skip(st, -1, 8, skipped) == 1);
     print("E2E OK");
 }

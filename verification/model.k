@@ -30,4 +30,14 @@ fn main() {
             k += 1;
         }
     }
+    var src = error_backtrace::StackTrace { .. };
+    for i in 4 { let _ = error_backtrace::push_frame(src, ((i + 1) * 16) as u64, i + 100); }
+    var sk = error_backtrace::StackTrace { .. };
+    let rc_sk = error_backtrace::capture_skip(src, 1, 2, sk);
+    let h1 = error_backtrace::stack_hash(src);
+    let h2 = error_backtrace::stack_hash(sk);
+    let has = error_backtrace::contains_func(sk, 101) && !error_backtrace::contains_func(sk, 100);
+    let popped = error_backtrace::pop_frame(sk);
+    error_backtrace::clear_stack(sk);
+    law(k, true, rc_sk == 0, has && h1 != h2 && popped && sk.depth == 0);
 }

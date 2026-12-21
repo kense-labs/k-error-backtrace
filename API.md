@@ -3,8 +3,14 @@
 建议导入名为 `error_backtrace`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-capture_stack(input, options) -> Result
-backtrace_diagnostic(error) -> Diagnostic
+push_frame(st, pc, func_id) -> i64
+pop_frame(st) -> bool
+clear_stack(st)
+capture_stack(src, max_depth, out) -> i64
+capture_skip(src, skip, max_depth, out) -> i64
+contains_func(st, func_id) -> bool
+stack_hash(st) -> u64
+backtrace_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |
