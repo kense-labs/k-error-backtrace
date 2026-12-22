@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `f7e601f7b596cf1002d4723ab5b7221b6517ea7e`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `7477c405dccb678139a156c0ec0c7fd56539f941`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为有界栈回溯捕获器，保存调用帧程序计数器与函数编号，按最大深度截断并标记截断状态，保持由内向外帧序。
-- [独立判据及枚举](model.k) 生成 35 个观察值，期望为真的有 25 个，为假的有 10 个。
+- [独立判据及枚举](model.k) 生成 36 个观察值，期望为真的有 26 个，为假的有 10 个。
 - 输入边界为源栈深度 0..6 与捕获上限 -1..5 的组合，验证上限校验、截断计数与帧顺序保真。
-- 契约文件 SHA-256 为 `08bab46e6a140834f5ca881ab84c4dbe4b9b678d8ad78fa562c8b3ec5b8df85d`。
+- 契约文件 SHA-256 为 `d409bba7ace6b0a7010431095365691141ca352e39921ec34f6f696401f0c8e2`。
 
 ## 结果
 
 ```text
-states: 69 generated, 35 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=34 Evaluate=34
-VERDICT: PASS
 states: 71 generated, 36 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=35 Evaluate=35
+VERDICT: PASS
+states: 73 generated, 37 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=36 Evaluate=36
 VERDICT: PASS
 ```
 
